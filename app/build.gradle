@@ -1,0 +1,92 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    namespace 'com.mailfinder'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.mailfinder"
+        minSdk 30
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    buildFeatures {
+        // Disable Jetpack Compose - we are using traditional XML Views
+        compose false
+        // Enable View Binding if needed (optional)
+        viewBinding true
+    }
+
+    packaging {
+        resources {
+            excludes += '/META-INF/{AL2.0,LGPL2.1}'
+        }
+    }
+}
+
+// Exclude problematic BouncyCastle jdk18on version globally
+configurations.all {
+    exclude group: 'org.bouncycastle', module: 'bcprov-jdk18on'
+}
+
+dependencies {
+    // Core Android libraries
+    implementation 'androidx.core:core-ktx:1.17.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.lifecycle:lifecycle-runtime-ktx:2.9.4'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+
+    // RecyclerView - for displaying the list of filters
+    implementation 'androidx.recyclerview:recyclerview:1.4.0'
+
+    // CardView - for the card-based UI elements
+    implementation 'androidx.cardview:cardview:1.0.0'
+
+    // GSON - for JSON serialization/deserialization
+    implementation 'com.google.code.gson:gson:2.11.0'
+
+    // Material Design Components
+    implementation 'com.google.android.material:material:1.13.0'
+
+    // Google Play Services Auth - for Google Sign-In
+    implementation 'com.google.android.gms:play-services-auth:21.4.0'
+
+    // BouncyCastle - Use Java 17 compatible version
+    implementation 'org.bouncycastle:bcprov-jdk15on:1.70'
+
+    // Gmail API
+    implementation 'com.google.apis:google-api-services-gmail:v1-rev20220404-2.0.0'
+    implementation 'com.google.api-client:google-api-client-android:2.2.0'
+    implementation 'com.google.http-client:google-http-client-gson:1.44.1'
+
+    // WorkManager - for background tasks
+    implementation 'androidx.work:work-runtime-ktx:2.9.1'
+
+    // Testing libraries
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
+}
